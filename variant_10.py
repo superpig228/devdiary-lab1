@@ -1,8 +1,13 @@
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
+from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 
 
-def _to_datetime(value):
+DateValue = Union[date, datetime, str]
+Event = Dict[str, Any]
+
+
+def _to_datetime(value: Any) -> Optional[datetime]:
     if isinstance(value, datetime):
         return value
     if isinstance(value, date):
@@ -15,7 +20,7 @@ def _to_datetime(value):
     return None
 
 
-def _age_group(age):
+def _age_group(age: Any) -> str:
     if not isinstance(age, (int, float)) or isinstance(age, bool) or age < 0:
         return "не указан"
     if age < 18:
@@ -31,7 +36,15 @@ def _age_group(age):
     return "55 и старше"
 
 
-def analyze_activity(events, date_from, date_to, min_age, top_n, include_inactive, platform_filter):
+def analyze_activity(
+    events: Sequence[Event],
+    date_from: DateValue,
+    date_to: DateValue,
+    min_age: int,
+    top_n: int,
+    include_inactive: bool,
+    platform_filter: Optional[str],
+) -> Dict[str, Any]:
     """Считает DAU/MAU, время сессий, распределения, retention и рейтинг активности.
 
     Параметры:
@@ -49,7 +62,7 @@ def analyze_activity(events, date_from, date_to, min_age, top_n, include_inactiv
     пользователей, активных ровно через 1 и 7 дней после этого дня.
     Некорректные события пропускаются, исходные данные не изменяются.
     """
-    empty_result = {
+    empty_result: Dict[str, Any] = {
         "total_events": 0,
         "active_users": 0,
         "dau_by_date": {},
@@ -80,7 +93,7 @@ def analyze_activity(events, date_from, date_to, min_age, top_n, include_inactiv
     else:
         end_exclusive = end + timedelta(microseconds=1)
 
-    eligible_events = []
+    eligible_events: List[Tuple[Event, datetime]] = []
     user_ids = set()
     for event in events:
         if not isinstance(event, dict):
@@ -103,14 +116,14 @@ def analyze_activity(events, date_from, date_to, min_age, top_n, include_inactiv
     ]
 
     events_by_user: Counter = Counter()
-    days_by_user = defaultdict(set)
+    days_by_user: Dict[Any, set] = defaultdict(set)
     dau: Counter = Counter()
     actions: Counter = Counter()
     platforms: Counter = Counter()
     countries: Counter = Counter()
     age_groups: Counter = Counter()
-    durations = []
-    premium_by_user = {}
+    durations: List[float] = []
+    premium_by_user: Dict[Any, bool] = {}
 
     for event, timestamp in period_events:
         user_id = event["user_id"]
