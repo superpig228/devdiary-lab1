@@ -1,16 +1,11 @@
-"""Анализ активности пользователей социальной сети (лабораторная, вариант 10)."""
-
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
-from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
-
-DateValue = Union[date, datetime, str]
-Event = Dict[str, Any]
 
 
-def _to_datetime(value: Any) -> Optional[datetime]:
-    """Преобразует дату или ISO-строку в datetime."""
-    if isinstance(value, datetime):
+
+def _to_datetime(value):
+
+if isinstance(value, datetime):
         return value
     if isinstance(value, date):
         return datetime.combine(value, datetime.min.time())
@@ -22,9 +17,9 @@ def _to_datetime(value: Any) -> Optional[datetime]:
     return None
 
 
-def _age_group(age: Any) -> str:
-    """Определяет возрастную группу пользователя."""
-    if not isinstance(age, (int, float)) or isinstance(age, bool) or age < 0:
+def _age_group(age):
+
+if not isinstance(age, (int, float)) or isinstance(age, bool) or age < 0:
         return "не указан"
     if age < 18:
         return "до 18"
@@ -39,15 +34,7 @@ def _age_group(age: Any) -> str:
     return "55 и старше"
 
 
-def analyze_activity(
-    events: Sequence[Event],
-    date_from: DateValue,
-    date_to: DateValue,
-    min_age: int,
-    top_n: int,
-    include_inactive: bool,
-    platform_filter: Optional[str],
-) -> Dict[str, Any]:
+def analyze_activity(events, date_from, date_to, min_age, top_n, include_inactive, platform_filter):
     """Считает DAU/MAU, время сессий, распределения, retention и рейтинг активности.
 
     Параметры:
