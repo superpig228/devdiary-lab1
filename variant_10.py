@@ -52,7 +52,7 @@ def analyze_activity(events, date_from, date_to, min_age, top_n, include_inactiv
     пользователей, активных ровно через 1 и 7 дней после этого дня.
     Некорректные события пропускаются, исходные данные не изменяются.
     """
-    empty_result: Dict[str, Any] = {
+    empty_result = {
         "total_events": 0,
         "active_users": 0,
         "dau_by_date": {},
@@ -83,7 +83,7 @@ def analyze_activity(events, date_from, date_to, min_age, top_n, include_inactiv
     else:
         end_exclusive = end + timedelta(microseconds=1)
 
-    eligible_events: List[Tuple[Event, datetime]] = []
+    eligible_events = []
     user_ids = set()
     for event in events:
         if not isinstance(event, dict):
@@ -106,14 +106,14 @@ def analyze_activity(events, date_from, date_to, min_age, top_n, include_inactiv
     ]
 
     events_by_user: Counter = Counter()
-    days_by_user: Dict[Any, set] = defaultdict(set)
+    days_by_user = defaultdict(set)
     dau: Counter = Counter()
     actions: Counter = Counter()
     platforms: Counter = Counter()
     countries: Counter = Counter()
     age_groups: Counter = Counter()
-    durations: List[float] = []
-    premium_by_user: Dict[Any, bool] = {}
+    durations = []
+    premium_by_user = {}
 
     for event, timestamp in period_events:
         user_id = event["user_id"]
