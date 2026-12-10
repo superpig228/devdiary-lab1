@@ -2,10 +2,8 @@ from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
 
 
-
 def _to_datetime(value):
-
-if isinstance(value, datetime):
+    if isinstance(value, datetime):
         return value
     if isinstance(value, date):
         return datetime.combine(value, datetime.min.time())
@@ -18,8 +16,7 @@ if isinstance(value, datetime):
 
 
 def _age_group(age):
-
-if not isinstance(age, (int, float)) or isinstance(age, bool) or age < 0:
+    if not isinstance(age, (int, float)) or isinstance(age, bool) or age < 0:
         return "не указан"
     if age < 18:
         return "до 18"
